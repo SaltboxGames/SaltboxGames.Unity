@@ -41,6 +41,11 @@
             "name": "com.cysharp.unitask",
             "expression": "[2.0.0,3.0.0)",
             "define": "UNITASK_2"
+        },
+        {
+            "name": "odininspector",
+            "expression": "",
+            "define": "ODIN_INSPECTOR"
         }
     ],
     "noEngineReferences": false
