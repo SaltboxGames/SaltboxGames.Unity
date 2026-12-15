@@ -39,7 +39,7 @@ namespace SaltboxGames.Unity
                 return false;
             }
 
-            string addr = guid.ToString(); // must exactly match your address format
+            string addr = guid.ToString();
             foreach (IResourceLocator loc in UnityEngine.AddressableAssets.Addressables.ResourceLocators)
             {
                 if (ReferenceEquals(loc, this))
