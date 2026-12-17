@@ -7,7 +7,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-#if ADDRESSABLES_2
+#if ADDRESSABLES_2_OR_NEWER
 using System;
 using System.Collections.Generic;
 using SaltboxGames.Core.Shims;
