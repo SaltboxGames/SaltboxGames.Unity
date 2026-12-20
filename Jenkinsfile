@@ -51,7 +51,7 @@ pipeline {
 
                     // Use -r to strip quotes and .trim() to remove trailing newlines
                     env.PACKAGE_NAME = sh(
-                        script: "jq -r '.name' package.json",
+                        script: "jq -r '.name' '${env.PUBLISH_DIR}/package.json",
                         returnStdout: true
                     ).trim()
 
