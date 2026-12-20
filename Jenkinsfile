@@ -23,6 +23,12 @@ pipeline {
     }
 
     stages {
+        stage('Clean Workspace') {
+            steps {
+                deleteDir()
+            }
+        }
+
         stage('Set params') {
             steps {
                 script {
@@ -34,13 +40,23 @@ pipeline {
                     if(env.PUBLISH_TAG == null) {
                         env.PUBLISH_TAG = 'false'
                     }
-                }
-            }
-        }
 
-        stage('Clean Workspace') {
-            steps {
-                deleteDir()
+                    sh '''
+                        mkdir $PUBLISH_DIR
+                    '''
+
+                    dir(env.PUBLISH_DIR) {
+                        checkout scm
+                    }
+
+                    // Use -r to strip quotes and .trim() to remove trailing newlines
+                    env.PACKAGE_NAME = sh(
+                        script: "jq -r '.name' package.json",
+                        returnStdout: true
+                    ).trim()
+
+                    echo "Building package: ${env.PACKAGE_NAME}"                    
+                }
             }
         }
 
@@ -197,14 +213,14 @@ pipeline {
                             error("Could not extract a valid X.Y.Z version from tag: ${rawTag}")
                         }
 
-                        echo "PUBLISH_DIR = ${env.PUBLISH_DIR}"
-                        sh '''
-                            mkdir $PUBLISH_DIR
-                        '''
+                        // echo "PUBLISH_DIR = ${env.PUBLISH_DIR}"
+                        // sh '''
+                        //     mkdir $PUBLISH_DIR
+                        // '''
 
-                        dir(env.PUBLISH_DIR) {
-                            checkout scm
-                        }
+                        // dir(env.PUBLISH_DIR) {
+                        //     checkout scm
+                        // }
                     }
 
                     // rewrite the version number in the package to match the tag
