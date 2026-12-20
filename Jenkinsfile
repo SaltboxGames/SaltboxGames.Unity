@@ -5,7 +5,7 @@ pipeline {
 
     options {
         timestamps()
-        skipDefaultCheckout()
+        skipDefaultCheckout(true)
 
         buildDiscarder(logRotator(
             numToKeepStr: '10',
@@ -40,9 +40,7 @@ pipeline {
 
         stage('Clean Workspace') {
             steps {
-                // Clean everything for all versions!
-                sh 'find . -type d -name "TempProject_*" -prune -exec rm -rf {} +'
-                sh "rm -rf '${PUBLISH_DIR}' '${WORKSPACE}'/*.log '${WORKSPACE}'/*.tgz"
+                deleteDir()
             }
         }
 
