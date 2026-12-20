@@ -73,7 +73,7 @@ pipeline {
                     UNITY_PATH = "/opt/unity/${UNITY_VERSION}/Editor"
                     UNITY_EXE = "${UNITY_PATH}/Unity"
                     PROJECT_DIR = "${WORKSPACE}/TempProject_${UNITY_VERSION}"
-                    PACKAGE_DIR = "${PROJECT_DIR}/Packages/com.saltboxgames.unity"
+                    PACKAGE_DIR = "${PROJECT_DIR}/Packages/${PACKAGE_NAME}"
                     PLUGIN_DIR = "${PROJECT_DIR}/Assets/Plugins"
                 }
 
@@ -206,21 +206,12 @@ pipeline {
 
                         if (match.find()) {
                             env.NPM_VERSION = match.group(1)
-                            env.TARBALL_PATH = "${env.WORKSPACE}/com.saltboxgames.unity-${env.NPM_VERSION}.tgz"
+                            env.TARBALL_PATH = "${env.WORKSPACE}/${env.PACKAGE_NAME}-${env.NPM_VERSION}.tgz"
                             echo "Found version: ${env.NPM_VERSION}"
                             match = null    // Clear from memory before the next pipeline step
                         } else {
                             error("Could not extract a valid X.Y.Z version from tag: ${rawTag}")
                         }
-
-                        // echo "PUBLISH_DIR = ${env.PUBLISH_DIR}"
-                        // sh '''
-                        //     mkdir $PUBLISH_DIR
-                        // '''
-
-                        // dir(env.PUBLISH_DIR) {
-                        //     checkout scm
-                        // }
                     }
 
                     // rewrite the version number in the package to match the tag
