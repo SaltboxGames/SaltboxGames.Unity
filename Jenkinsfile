@@ -172,7 +172,7 @@ pipeline {
                                 )
 
                                 if (status != 0) {
-                                    error("Unity ${UNITY_VERSION} failed to resolve packages or compile. Check compile_${UNITY_VERSION}.log.")
+                                    error("Unity ${UNITY_VERSION} failed to resolve packages or compile")
                                 }
                             }
                         }
