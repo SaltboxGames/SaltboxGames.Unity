@@ -119,7 +119,7 @@ pipeline {
                                   -nographics \
                                   -quit \
                                   -createProject "${PROJECT_DIR}" \
-                                  -logFile "${WORKSPACE}/create_${UNITY_VERSION}.log"
+                                  -logFile -
                             '''
                         }
                     }
@@ -167,7 +167,7 @@ pipeline {
                                           -nographics \
                                           -quit \
                                           -projectPath "${PROJECT_DIR}" \
-                                          -logFile "${WORKSPACE}/compile_${UNITY_VERSION}.log"
+                                          -logFile -
                                     '''
                                 )
 
@@ -224,7 +224,7 @@ pipeline {
                     sh '''
                         upm pack "${PUBLISH_DIR}" \
                             --organization-id "${UNITY_ORG_ID}" \
-                            --destination "${WORKSPACE}" > npm_package.log 2>&1
+                            --destination "${WORKSPACE}"
                     '''
                 }
             }
@@ -274,9 +274,6 @@ pipeline {
     }
 
     post {
-        always {
-            archiveArtifacts artifacts: "*.log", allowEmptyArchive: true
-        }
          aborted {
             script {
                 slackSend channel: env.SLACK_THREAD, color: "#555555", iconEmoji: "heavy_multiplication_x", message: "[${env.JOB_NAME}] Build cancelled", replyBroadcast: true
